@@ -1,0 +1,22 @@
+# ──────────────────────────────────────────
+# Configuration SQL RAG — Infor LN
+# ──────────────────────────────────────────
+
+# Modèle d'embedding (Ollama)
+embedding_model: "nomic-embed-text"
+
+# Modèle LLM pour la génération SQL (Ollama)
+llm_model: "qwen2.5-coder:7b"
+
+# Chemins
+tables_dir: "data/tables"          # Dossier contenant les .md de description
+persist_dir: "data/chroma"         # Dossier de persistence ChromaDB
+
+# Paramètres retrieval
+k_results: 5                       # Nombre de tables pertinentes à récupérer
+chunk_size: 1000                   # Taille max d'un chunk en tokens
+chunk_overlap: 200                 # Chevauchement entre chunks
+
+# Génération
+temperature: 0.1                   # Température pour la génération SQL
+max_tokens: 2048                   # Max tokens pour la réponse
